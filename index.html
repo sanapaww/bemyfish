@@ -539,6 +539,146 @@ html:not(.has-items) #dock{display:none}
  .page .bonus .feature img{height:94%;top:-4%}
  .page .bonus .feature .gift-seal{bottom:0}
 }
+:root {
+ --section-size:clamp(22px,2.65vw,34px);--group-size:clamp(18px,1.8vw,24px);
+ --ui:14px;--small:13px;--control:44px;--compact:38px;--pill-pad:16px;
+ --space:20px;--inset:28px;--cell:16px
+}
+body{padding-top:16px}
+.page{max-width:1248px;--pad:var(--inset)}
+.page>header,.page .hero-wrap,.page .bonus,.page .rec,#menu .subnav,.page .catalog{margin-bottom:var(--space)}
+.page>header .top{margin-inline:0}
+.page .bonus,.page .rec,.page .catalog{border-radius:26px;padding:var(--inset)}
+.page .bonus{gap:24px;grid-template-columns:1.2fr 1fr}
+.page .bonus h2{margin-bottom:16px}
+.page .bonus .promos{margin-top:12px;gap:8px}
+.page .bonus .promos:before{display:none}
+.page .bonus .promos .btn.small{padding-inline:13px;min-height:40px;font-size:13px}
+.page .bonus .promos button:nth-child(3){break-before:always}
+.page .bonus .promos{max-width:490px}
+.page .bonus .feature{aspect-ratio:1.75;max-width:462px;margin:auto}
+.page .bonus .feature img{top:-5%;height:98%}
+.page .bonus .feature .gift-seal{bottom:0;right:5%;width:43%}
+.page .rec{padding-bottom:0}
+#cards{gap:var(--cell);margin:8px calc(-1 * var(--inset)) 0;padding:12px var(--inset) var(--inset);scroll-padding:var(--inset)}
+#cards article{flex-basis:calc((100% - 3 * var(--cell)) / 3.65)}
+#cards article:nth-child(3n+1){margin-top:3cqw}
+#cards article:nth-child(3n){margin-top:6cqw}
+.page .catalog{padding-top:0}
+.page .catalog::before{margin:0 calc(-1 * var(--inset)) var(--space);height:clamp(24px,3.2cqw,40px)}
+.page #products.grid{margin-top:12px;gap:var(--cell);grid-template-columns:repeat(4,minmax(0,1fr))}
+.page #products .groupTitle:not(:first-child){margin-top:12px}
+.photo .badge,.photo .size-note{font-size:var(--small);padding:5px 10px;line-height:1.15}
+.photo .badge{top:7%;right:7%}
+.photo+.bar{min-height:44px;padding:4px 4% 4px 6%;width:94%}
+.photo+.bar h3{line-height:1.15;font-size:14px}
+.page-panel{min-height:0;padding:var(--inset);gap:var(--inset)}
+.page-panel h1{margin-bottom:16px}
+dialog.checkout,dialog.picker,dialog.promo,.dish-layout{padding:24px;gap:20px}
+.dish-info .sizes,.dish-info .dish-order{margin-top:16px}
+.checkout .item{margin-top:12px;gap:8px}
+@media(max-width:1100px){
+ :root{--inset:20px;--space:16px;--pill-pad:12px}
+ .page #products.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #cards article{flex-basis:30%}
+ .page .bonus .promos .btn.small{padding-inline:10px;font-size:12px}
+}
+@media(max-width:900px){
+ :root{--cell:12px}
+ .page .bonus{gap:12px}
+ .page .bonus .feature{aspect-ratio:1.4}
+ .page .bonus .feature .gift-seal{width:50%}
+ #cards article{flex-basis:35%}
+}
+@media(max-width:760px){
+ :root{--ui:13px;--small:12px;--inset:16px;--section-size:clamp(18px,4.7vw,23px)}
+ .page #products.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .page .bonus,.page .rec,.page .catalog{border-radius:20px}
+ .page .bonus{align-items:center}
+ .page .bonus .feature{max-width:300px;aspect-ratio:1.6}
+ .page .bonus .promos{max-width:470px}
+ .page .bonus .promos .btn.small{padding-inline:9px}
+ #cards article{flex-basis:44%}
+ dialog.checkout,dialog.picker,dialog.promo,.dish-layout{padding:16px;gap:12px}
+ .dish-info{padding-top:12px}
+ .page .bonus h2{margin-bottom:12px}
+ .page .bonus .promos{margin-top:8px}
+}
+@media(max-width:585px){
+ :root{--space:12px;--inset:12px}
+ body{padding-top:10px}
+ .photo+.bar h3{font-size:13px}
+ #cards article{flex-basis:67%}
+ #cards article:nth-child(3n+1){margin-top:6cqw}
+ #cards article:nth-child(3n){margin-top:12cqw}
+ .page .bonus .feature{width:80%;max-width:258px}
+ .page .bonus{gap:4px}
+ .page .bonus .promos{max-width:340px}
+ .page .bonus .promos .btn.small{padding-inline:8px}
+ .page .bonus .login.btn{padding-inline:8px}
+ .page .bonus .feature .gift-seal{width:54%}
+ #cards{margin-top:0}
+}
+@media(max-width:479px){
+ .page #products.grid{grid-template-columns:1fr;justify-items:center}
+ .page #products article{width:100%;max-width:300px}
+ .page #products .groupTitle{justify-self:start}
+}
+@media(max-width:365px){
+ :root{--pill-pad:8px}
+ .page .bonus .login.btn{font-size:12px;padding-inline:4px}
+ .page .bonus .promos .btn.small{padding-inline:4px;font-size:11.5px}
+ #cards article{flex-basis:77%}
+}
+.page{max-width:1140px}
+.page .bonus .promos:before{display:block;flex-basis:100%;margin-block:-4px}
+.page .bonus .promos{max-width:min(100%,520px)}
+.page .bonus .feature .gift-seal{width:53%;font-size:4.15cqw;right:3%}
+@media(max-width:585px){
+ .page .bonus .feature .gift-seal{width:58%;font-size:4.7cqw}
+ .page .bonus .promos{max-width:350px}
+}
+@media(min-width:1101px){#cards article{flex-basis:26.5%}}
+@media(min-width:600px) and (max-width:760px){.page .bonus{display:grid;grid-template-columns:1.2fr 1fr}.page .bonus h2{font-size:19px}.page .bonus .login.btn{padding-inline:6px}.page .bonus .promos .btn.small{padding-inline:5px}}
+.page .bonus .promos{row-gap:6px}
+@media(min-width:600px) and (max-width:760px){.page .bonus::before{inset:0;height:100%;background-size:100% 100%}}
+@media(max-width:599px){.page .bonus .promos{row-gap:4px}}
+@media(min-width:1190px){#dock{right:max(2.2vw,calc((100vw - 1140px)/2))}}
+.page-panel:is(.info-faq,.info-about){
+ --panel-gap:48px;--panel-pad:48px;--qa-gap:16px;
+ display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);
+ gap:var(--panel-gap);padding:var(--panel-pad);align-items:center
+}
+.page-panel:is(.info-faq,.info-about) h1{margin:0 0 28px;font-size:clamp(23px,2.55vw,34px);line-height:1.16}
+.page-panel:is(.info-faq,.info-about) .page-food{display:block;width:100%;height:auto;aspect-ratio:auto;max-width:440px;margin:0 auto;object-fit:contain;align-self:start}
+.info-faq details{margin:0}
+.info-faq details+details{margin-top:var(--qa-gap)}
+.info-faq summary{font-size:15px;line-height:1.35;min-height:56px;padding:14px 22px;gap:16px;letter-spacing:.01em;text-transform:uppercase;border-radius:28px}
+.info-faq summary:after{font:400 24px/1 Arial;flex:none}
+.info-faq details p{margin:12px 0 0;padding:0 22px 4px;line-height:1.5}
+.info-about p{font-size:16px;line-height:1.5;margin:0 0 16px}
+.info-about p.lead{font-size:21px;line-height:1.3}
+.info-about address{display:grid;gap:8px;font-style:normal;margin:22px 0 24px}
+.info-about address a{width:fit-content;text-underline-offset:3px}
+.info-about .go{display:flex;align-items:center;justify-content:center;margin:0;padding:0 22px;width:fit-content;min-height:var(--control)}
+@media(max-width:1100px){
+ .page-panel:is(.info-faq,.info-about){--panel-pad:32px;--panel-gap:32px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+ .info-faq summary{font-size:14px;padding-inline:18px}
+}
+@media(max-width:860px){
+ .page-panel:is(.info-faq,.info-about){--panel-pad:24px;--panel-gap:28px;--qa-gap:14px;grid-template-columns:minmax(0,1fr)}
+ .page-panel:is(.info-faq,.info-about) h1{margin-bottom:22px}
+ .page-panel:is(.info-faq,.info-about) .page-food{max-width:350px}
+ .info-faq summary{min-height:50px;padding:12px 16px;gap:12px}
+ .info-faq details p{padding-inline:16px;font-size:15px}
+ .info-about p.lead{font-size:19px}
+}
+@media(max-width:585px){
+ .page-panel:is(.info-faq,.info-about){--panel-pad:18px;--panel-gap:24px;--qa-gap:12px}
+ .info-faq summary{font-size:13px}
+ .info-about .go{width:100%}
+ .info-about p,.info-about address{font-size:15px}
+}
 </style><body><svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <clipPath id="wave" clipPathUnits="objectBoundingBox"><path d="M0 .14 C0 .055 .035 .012 .10 .012 C0.155 0.012 0.17833 0.077 0.23333 0.077 C0.28833 0.077 0.31167 0.012 0.36667 0.012 C0.42167 0.012 0.445 0.077 0.5 0.077 C0.55500 0.077 0.57833 0.012 0.63333 0.012 C0.68833 0.012 0.71167 0.077 0.76667 0.077 C0.82167 0.077 0.84500 0.012 0.90000 0.012 C.965 .012 1 .055 1 .14 C1 .21 .951 .25 .951 .32 S1 .43 1 .5 S.951 .61 .951 .68 S1 .79 1 .86 C1 .945 .965 .988 .90 .988 C0.845 0.988 0.82167 0.923 0.76667 0.923 C0.71167 0.923 0.68833 0.988 0.63333 0.988 C0.57833 0.988 0.555 0.923 0.5 0.923 C0.44500 0.923 0.42167 0.988 0.36667 0.988 C0.31167 0.988 0.28833 0.923 0.23333 0.923 C0.17833 0.923 0.15500 0.988 0.10000 0.988 C.035 .988 0 .945 0 .86 C0 .79 .049 .75 .049 .68 S0 .57 0 .5 S.049 .39 .049 .32 S0 .21 0 .14 Z"/></clipPath>
 
@@ -901,7 +1041,7 @@ const faq=[
  ['Как узнать минимальную сумму заказа?','Укажите улицу и дом. В корзине появятся минимум для вашей зоны и сумма, которой ещё не хватает.'],
  ['Сколько ждать доставку?','От одного часа. Ориентировочное время для вашего адреса появится в корзине.'],
  ['Нужно ли входить в аккаунт?','Собирать корзину можно без входа. Для оформления понадобятся аккаунт и адрес доставки.'],
- ['Можно ли оставить заказ заранее?','Да, вне рабочих часов можно оформить предзаказ. Мы готовим каждый день с 10:00 до 22:00.'],
+ ['Можно ли оформить заказ заранее?','Да, вне рабочих часов можно оформить предзаказ. Мы готовим каждый день с 10:00 до 22:00.'],
  ['Как связаться с рестораном?','Позвоните по номеру <a href="tel:+78125090559">+7 (812) 509-05-59</a>.']
 ];
 function renderPage(move=true){
@@ -911,13 +1051,13 @@ function renderPage(move=true){
  document.title=(sub?pages[key]:'Меню')+' — Рыбка моя';
  for(const a of document.querySelectorAll('.navigation a')){if(a.hash==='#'+(sub?key:'home'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
  if(sub){
- const body=key==='about'?'<p class="lead">Готовим суши и роллы в Петербурге. Привозим домой и в офис.</p><p>Ежедневно с 10:00 до 22:00</p><p><a href="tel:+78125090559">+7 (812) 509-05-59</a><br><a href="mailto:bemyfish@yandex.ru">bemyfish@yandex.ru</a></p><a class="go" href="#menu">Выбрать блюда</a>':
+ const body=key==='about'?'<p class="lead">«Рыбка моя» — доставка японской кухни в Петербурге.</p><p>Готовим суши и роллы, поке и горячие супы. В классическом меню есть «Филадельфия» и «Калифорния», а среди авторских роллов — «Карамельный гребешок» и «Тунец-чеддер».</p><p>Для ужина на компанию собираем сеты. В «Авторском» сочетаем четыре вкуса, от карамельного лосося до тартара из лосося и креветки.</p><address><strong>Доставка домой и в офис</strong><span>Ежедневно с 10:00 до 22:00</span><a href="tel:+78125090559">+7 (812) 509-05-59</a><a href="mailto:bemyfish@yandex.ru">bemyfish@yandex.ru</a></address><a class="go" href="#menu">Выбрать блюда</a>':
  key==='faq'?faq.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join(''):
  '<p class="lead">'+(logged?'Вы вошли в демопрофиль':'Вход и регистрация')+'</p>'+
  (place?deliveryInfo():'<p>При входе укажите адрес доставки. По нему мы рассчитаем минимальную сумму и время доставки.</p>')+
  (logged?'<button class="go" data-d="cart">Перейти в корзину</button><button class="text-link browse" id="logout">Выйти</button>':'<button class="go" id="demo">'+(place?'Войти в демопрофиль':'Войти и указать адрес')+'</button>')+
  '<small>Деморежим без создания аккаунта и отправки заказа. <a href="https://bemyfish.ru/" target="_blank" rel="noopener">Войти на сайте ресторана</a></small>';
- route.innerHTML='<section class="page-panel"><div><h1>'+pages[key]+'</h1>'+body+'</div><img class="page-food" alt="" src="'+items[key==='about'?0:key==='faq'?8:23][2]+'"></section>';
+ route.innerHTML='<section class="page-panel info-'+key+'"><div><h1>'+pages[key]+'</h1>'+body+'</div><img class="page-food" alt="" src="'+items[key==='about'?0:key==='faq'?8:23][2]+'"></section>';
  const demo=route.querySelector('#demo'),logout=route.querySelector('#logout');
  if(demo)demo.onclick=()=>beginOrder(false);
  if(logout)logout.onclick=()=>{logged=false;place=null;updateDock();addressText.textContent='Добавить адрес';renderPage(false)}
