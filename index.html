@@ -380,7 +380,7 @@ body:has(#dish[open]){overflow:hidden}
 #street{display:block;margin-top:8px}
 .addr{display:block;width:100%;background:var(--pearl-pink);border-radius:20px;margin-top:7px;padding:10px 15px;text-align:left;font-size:15px;text-transform:none}
 #matches{margin-top:14px}
-#notice{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:13px 22px;border-radius:30px;text-align:center;width:max-content;max-width:92vw;z-index:40}
+#notice{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:13px 22px;border-radius:30px;text-align:center;width:max-content;max-width:min(92vw,490px);line-height:1.35;text-wrap:balance;pointer-events:none;z-index:40}
 @media(max-width:760px){.page-panel{display:block;padding:24px 18px}.page-food{margin:28px auto 0;display:block;max-width:380px;aspect-ratio:1.5}.facts{font-size:12px}.facts b{font-size:17px}.shipping{padding:14px}.checkout .item{font-size:12px;gap:6px}.checkout .item button{width:28px}.checkout .item img{width:40px;height:40px}.go{font-size:14px}}
 
 .next-order{background:#e5f0fa;border-radius:22px;padding:18px;margin-top:18px}
@@ -960,8 +960,24 @@ function syncCounts(){
   if(size)q.title='Изменить количество порций по '+size;
  })
 }
+let deliveryHintSeen=false;
+function firstBasketHint(){
+ if(deliveryHintSeen)return;
+ deliveryHintSeen=true;
+ try{
+  const key='bemyfish:delivery-hint:v1';
+  if(localStorage.getItem(key))return;
+  localStorage.setItem(key,'1');
+ }catch{}
+ if(logged&&place)return;
+ const info=[];
+ if(!place)info.push('Укажите адрес, чтобы узнать время доставки и минимальную сумму заказа.');
+ if(!logged)info.push('Для оформления войдите или зарегистрируйтесь.');
+ toast('Добавлено в корзину. '+info.join(' '),9500);
+}
 function add(i,d){
  cart[i]=Math.max(0,(cart[i]||0)+d);
+ if(d>0)firstBasketHint();
  const id=i<items.length?i:Number(Object.keys(largePortion).find(k=>largePortion[k]===i));
  const big=largePortion[id];
  lastSize.set(id,cart[i]?i:cart[big]?big:id);
@@ -1175,9 +1191,9 @@ function addressBox(fromCart,signIn=false){
 }
 dlg.addEventListener('close',()=>lookup?.abort());
 let toastTimer;
-function toast(text){
+function toast(text,duration=4400){
  let el=document.querySelector('#notice');if(!el){el=document.createElement('div');el.id='notice';el.role='status';document.body.append(el)}
- el.textContent=text;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,4400)
+ el.textContent=text;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,duration)
 }
 const pages={about:'О нас',faq:'Вопросы и ответы',profile:'Профиль'};
 const faq=[
