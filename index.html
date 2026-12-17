@@ -567,7 +567,8 @@ body{padding-top:16px}
 .page .catalog{padding-top:0}
 .page .catalog::before{margin:0 calc(-1 * var(--inset)) var(--space);height:clamp(24px,3.2cqw,40px)}
 .page #products.grid{margin-top:12px;gap:var(--cell);grid-template-columns:repeat(4,minmax(0,1fr))}
-.page #products .groupTitle:not(:first-child){margin-top:12px}
+.page #products .groupTitle:not(:first-child){margin-top:clamp(24px, 3vw, 40px)}
+.page #products .sauce-note{display:block;font:inherit;font-size:12px;line-height:1.3;text-transform:none;margin-top:3px}
 .photo .badge,.photo .size-note{font-size:var(--small);padding:5px 10px;line-height:1.15}
 .photo .badge{top:7%;right:7%}
 .photo+.bar{min-height:44px;padding:4px 4% 4px 6%;width:94%}
@@ -843,9 +844,10 @@ const items=[["СЕТ АВТОРСКИЙ",1699,"data:image/webp;base64,UklGRs7AA
 const rec=[23,7,3,5,31,4,21,32,8,52], cats=[...new Set(items.map(x=>x[3]))], tabs=document.querySelector('#tabs'),products=document.querySelector('#products'),hot=document.querySelector('#spicy');
 const heat='<span class="heat" role="img" aria-label="Острое"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ed5937" d="M12 22.5C6.9 22.5 3.4 19 3.4 14.4c0-3.1 1.5-5.8 3.5-7.5.3 1.8 1 2.9 2 3.5C8 6.4 11.5 5.2 11 1.2c4.1 1.8 6.8 5.5 6.3 9.1 1.1-.6 1.7-1.6 1.9-2.7 1.2 1.9 1.8 4 1.6 6.6-.3 4.7-3.7 8.3-8.8 8.3Z"/><path fill="#ffb441" d="M12 21.6c-2.5 0-4.1-1.7-4.1-3.9 0-2.9 3.5-4.4 4.1-7.5 1.9 2 4.1 4.4 4.1 7.3 0 2.4-1.7 4.1-4.1 4.1Z"/></svg></span>';function card(i,featured=false){
 let [name,price,img,cat,spicy,from]=items[i],title=(from?'от ':'')+price+' ₽';
-return `<article data-dish="${i}" class="${plant.has(name)?'vegan ':''}${!img&&!featured?'plain':''}"><div role="button" tabindex="0" aria-label="Подробнее — ${name}" class="${img?'photo':featured?'photo noimg':'row'}">${img?'<img alt="'+name+'" src="'+img+'">':featured?name:''}${spicy?heat:""}<span class="${img||featured?'badge':''}">${title}</span></div><div class="bar"><h3${name==='КАЛИФОРНИЯ С ЛОСОСЕМ'?' title="Калифорния с лососем и креветкой"':''}>${name}</h3><div class="quick" role="group" aria-label="Порции в корзине"><button class="less" aria-label="Убрать порцию — ${name}" onclick="adjustDish(${i},-1)" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15,5 8,12 15,19"/></svg></button><output hidden></output><button class="add-item" aria-label="Добавить в корзину — ${name}" onclick="adjustDish(${i},1)"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#cart"/><polyline points="9,5 16,12 9,19"/></svg></button></div></div></article>`}
+return `<article data-dish="${i}" class="${plant.has(name)?'vegan ':''}${!img&&!featured?'plain':''}"><div role="button" tabindex="0" aria-label="Подробнее — ${name}" class="${img?'photo':featured?'photo noimg':'row'}">${img?'<img alt="'+name+'" src="'+img+'">':featured?name:''}${spicy?heat:""}<span class="${img||featured?'badge':''}">${title}</span></div><div class="bar"><h3${name==='КАЛИФОРНИЯ С ЛОСОСЕМ'?' title="Калифорния с лососем и креветкой"':''}>${name}${!featured&&vegan.checked&&checkSauce.has(name)?'<small class="sauce-note">Уточните состав соуса</small>':''}</h3><div class="quick" role="group" aria-label="Порции в корзине"><button class="less" aria-label="Убрать порцию — ${name}" onclick="adjustDish(${i},-1)" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15,5 8,12 15,19"/></svg></button><output hidden></output><button class="add-item" aria-label="Добавить в корзину — ${name}" onclick="adjustDish(${i},1)"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#cart"/><polyline points="9,5 16,12 9,19"/></svg></button></div></div></article>`}
 const vegan=document.querySelector('#vegan'),nameTag=document.querySelector('#categoryName');
-const plant=new Set(['МАКИ С ОГУРЦОМ','МАКИ С АВОКАДО','МОРС ИЗ ОБЛЕПИХИ','РЫБКА МОРС КЛЮКВА']);
+const checkSauce=new Set(['БОУЛ ВЕГА','СУШИ С ЧУКОЙ']);
+const plant=new Set([...checkSauce,'МАКИ С ОГУРЦОМ','МАКИ С АВОКАДО','МОРС ИЗ ОБЛЕПИХИ','РЫБКА МОРС КЛЮКВА']);
 function match(x){return (!hot.checked||x[4])&&(!vegan.checked||plant.has(x[0]))}
 let headings=[],activeIndex=-1,goingTo=null,endTimer;
 function rebuild(){
@@ -1056,7 +1058,7 @@ function showDish(index,parentSet=null,restore=null){
  <div class="dish-info">
  <div class="dish-type">${category}${spicy?' · Острое':''}${plant.has(name)?' · Веганское':''}</div>
  <h2 id="dishTitle">${index===21?'Калифорния с лососем и креветкой':name}</h2>
- <div class="description">${set?'<ul>'+text.map(x=>'<li><button class="roll-link" data-roll="'+dishIds.get(dishKey(x))+'">'+x+'</button></li>').join('')+'</ul>':'<p>'+text.charAt(0).toUpperCase()+text.slice(1)+'</p>'}</div>
+ <div class="description">${set?'<ul>'+text.map(x=>'<li><button class="roll-link" data-roll="'+dishIds.get(dishKey(x))+'">'+x+'</button></li>').join('')+'</ul>':'<p>'+text.charAt(0).toUpperCase()+text.slice(1)+'</p>'}${checkSauce.has(name)?'<p>Если вы придерживаетесь веганского питания, уточните состав соуса перед заказом.</p>':''}</div>
  ${sizes.length?'<div class="sizes" role="group" aria-label="Размер порции"><button>6 шт. · '+money(sizes[0][1])+'</button><button>8 шт. · '+money(sizes[1][1])+'</button></div>':''}
  <div class="dish-order"><div class="step"><button aria-label="Уменьшить количество">−</button><output>1</output><button aria-label="Увеличить количество">+</button></div>
  <button class="put">В корзину <span></span></button></div>
