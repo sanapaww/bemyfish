@@ -630,7 +630,8 @@ dialog.checkout,dialog.picker,dialog.promo,.dish-layout{padding:24px;gap:20px}
  .page .bonus .promos .btn.small{padding-inline:6px;font-size:11.5px}
  #cards article{flex-basis:77%}
 }
-.page{max-width:1140px}
+:root{--content-width:clamp(1140px,90vw,1680px)}
+.page{max-width:var(--content-width)}
 .page .bonus .promos:before{display:block;flex-basis:100%;margin-block:-4px}
 .page .bonus .promos{max-width:min(100%,520px)}
 .page .bonus .feature .gift-seal{width:53%;font-size:4.15cqw;right:3%}
@@ -643,7 +644,7 @@ dialog.checkout,dialog.picker,dialog.promo,.dish-layout{padding:24px;gap:20px}
 .page .bonus .promos{row-gap:6px}
 @media(min-width:600px) and (max-width:760px){.page .bonus::before{inset:0;height:100%;background-size:100% 100%}}
 @media(max-width:599px){.page .bonus .promos{row-gap:4px}}
-@media(min-width:1190px){#dock{right:max(2.2vw,calc((100vw - 1140px)/2))}}
+@media(min-width:1190px){#dock{right:max(2.2vw,calc((100% - var(--content-width))/2))}}
 .page-panel:is(.info-faq,.info-about){
  --panel-gap:48px;--panel-pad:48px;--qa-gap:16px;
  display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);
