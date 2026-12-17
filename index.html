@@ -830,7 +830,11 @@ dialog.checkout,dialog.picker,dialog.promo,.dish-layout{padding:24px;gap:20px}
 <div id="menu"><div class="subnav" role="region" aria-label="Навигация по меню">
 <button id="openCats" aria-haspopup="dialog">Категории <svg aria-hidden="true"><use href="#arrow"/></svg></button>
 <button id="openFilters" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>Фильтры<span id="total" hidden></span></button></div>
-<section class="catalog"><h2>МЕНЮ</h2><h3 id="categoryName"></h3><div class="grid" id="products"></div></section></div></main><main id="route" hidden></main></div>
+<section class="catalog"><h2>МЕНЮ</h2><h3 id="categoryName"></h3><div class="grid" id="products"></div></section></div></main><main id="route" hidden></main><footer class="fish-footer" aria-label="Контакты и навигация">
+<div class="fish-brand"><a href="#home" aria-label="Рыбка моя, наверх">РЫБКА МОЯ</a><span>доставка суши в Петербурге</span></div>
+<div class="fish-help"><a href="tel:+78125090559">+7 (812) 509-05-59</a><a href="mailto:bemyfish@yandex.ru">bemyfish@yandex.ru</a><a href="https://t.me/bemyfish_team_bot" target="_blank" rel="noopener">Поддержка в Telegram</a></div>
+<div class="fish-links"><a href="#about">О нас</a><a href="#faq">Вопросы и ответы</a><a href="#menu">К меню ↑</a></div>
+</footer></div>
 <dialog><div class="row"><h2></h2><button class="circle" aria-label="Закрыть" onclick="dlg.close()">✕</button></div><div id="content"></div></dialog>
 <dialog id="catBox" class="picker" aria-labelledby="catTitle"><div class="row"><h2 id="catTitle">Категории</h2><button class="circle" aria-label="Закрыть" onclick="this.closest('dialog').close()">×</button></div><div id="tabs"></div><p id="noGroups" hidden>По этим фильтрам блюд нет. Снимите один из фильтров.</p></dialog>
 <dialog id="filterBox" class="picker" aria-labelledby="filterTitle"><div class="row"><h2 id="filterTitle">Фильтры</h2><button class="circle" aria-label="Закрыть" onclick="this.closest('dialog').close()">×</button></div><div class="options"><label><input id="spicy" type="checkbox">Острое</label><label><input id="vegan" type="checkbox">Веганское</label></div><div class="results"><button id="reset">Сбросить</button><button id="apply">Показать блюда</button></div></dialog>
@@ -1211,7 +1215,7 @@ function renderPage(move=true){
 
  for(const a of document.querySelectorAll('.navigation a')){if(a.hash==='#'+(sub?key:'home'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
  if(sub){
- const body=key==='about'?'<p class="lead">«Рыбка моя» — доставка японской кухни в Петербурге.</p><p>Готовим суши и роллы, поке и горячие супы. В классическом меню есть «Филадельфия» и «Калифорния», а среди авторских роллов — «Карамельный гребешок» и «Тунец-чеддер».</p><p>Для ужина на компанию собираем сеты. В «Авторском» сочетаем четыре вкуса, от карамельного лосося до тартара из лосося и креветки.</p><address><strong>Доставка домой и в офис</strong><span>Ежедневно с 10:00 до 22:00</span><a href="tel:+78125090559">+7 (812) 509-05-59</a><a href="mailto:bemyfish@yandex.ru">bemyfish@yandex.ru</a></address><a class="go" href="#menu">Выбрать блюда</a>':
+ const body=key==='about'?'<p class="lead">Мы — «Рыбка моя». Готовим суши и роллы в Петербурге и привозим их домой и в офис.</p><p>Любим, когда за одним столом встречаются разные вкусы. Кто-то всегда выбирает «Филадельфию», а кто-то первым тянется за роллом с карамельным гребешком. Поэтому в наших сетах мы собираем вместе классику и авторские роллы.</p><p>Для роллов с лососем берём только охлаждённую рыбу. Качество продуктов проверяем в три этапа.</p><address><strong>Связаться с нами</strong><a href="tel:+78125090559">+7 (812) 509-05-59</a><a href="mailto:bemyfish@yandex.ru">bemyfish@yandex.ru</a></address><a class="go" href="#menu">Выбрать блюда</a>':
  key==='faq'?faq.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join(''):
  '<p class="lead">'+(logged?'Вы вошли в демопрофиль':'Вход и регистрация')+'</p>'+
  (place?deliveryInfo():'<p>При входе укажите адрес доставки. По нему мы рассчитаем минимальную сумму и время доставки.</p>')+
@@ -1338,4 +1342,20 @@ html.checkout-open body{min-height:100dvh}
  new MutationObserver(syncCheckoutTheme).observe(dlg,{attributes:true,attributeFilter:['open','class']});
  syncCheckoutTheme();
 })();
+</script><style>.page .fish-footer{background:var(--ink);color:var(--milk);display:grid;grid-template-columns:1.55fr 1fr auto;align-items:center;gap:32px;position:relative;overflow:hidden;padding:66px 5% 38px;border-radius:var(--r);font-size:16px}
+.fish-footer:before{content:"";position:absolute;inset:-1px 0 auto;height:37px;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAwIDc0IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIj48cGF0aCBmaWxsPSIjRjZEQ0UwIiBkPSJNMCAwSDQwMDBWMzNRMzk1MCA5MSAzOTAwIDMzUTM4NTAgOTEgMzgwMCAzM1EzNzUwIDkxIDM3MDAgMzNRMzY1MCA5MSAzNjAwIDMzUTM1NTAgOTEgMzUwMCAzM1EzNDUwIDkxIDM0MDAgMzNRMzM1MCA5MSAzMzAwIDMzUTMyNTAgOTEgMzIwMCAzM1EzMTUwIDkxIDMxMDAgMzNRMzA1MCA5MSAzMDAwIDMzUTI5NTAgOTEgMjkwMCAzM1EyODUwIDkxIDI4MDAgMzNRMjc1MCA5MSAyNzAwIDMzUTI2NTAgOTEgMjYwMCAzM1EyNTUwIDkxIDI1MDAgMzNRMjQ1MCA5MSAyNDAwIDMzUTIzNTAgOTEgMjMwMCAzM1EyMjUwIDkxIDIyMDAgMzNRMjE1MCA5MSAyMTAwIDMzUTIwNTAgOTEgMjAwMCAzM1ExOTUwIDkxIDE5MDAgMzNRMTg1MCA5MSAxODAwIDMzUTE3NTAgOTEgMTcwMCAzM1ExNjUwIDkxIDE2MDAgMzNRMTU1MCA5MSAxNTAwIDMzUTE0NTAgOTEgMTQwMCAzM1ExMzUwIDkxIDEzMDAgMzNRMTI1MCA5MSAxMjAwIDMzUTExNTAgOTEgMTEwMCAzM1ExMDUwIDkxIDEwMDAgMzNROTUwIDkxIDkwMCAzM1E4NTAgOTEgODAwIDMzUTc1MCA5MSA3MDAgMzNRNjUwIDkxIDYwMCAzM1E1NTAgOTEgNTAwIDMzUTQ1MCA5MSA0MDAgMzNRMzUwIDkxIDMwMCAzM1EyNTAgOTEgMjAwIDMzUTE1MCA5MSAxMDAgMzNRNTAgOTEgMCAzM1oiLz48L3N2Zz4=") 50% 0/2160px 100% no-repeat;pointer-events:none}
+.fish-footer>div{display:grid;gap:10px;justify-items:start}
+.fish-footer a{color:inherit;text-decoration:none;line-height:1.35}
+.fish-footer a:hover,.fish-footer a:focus-visible{text-decoration:underline;text-underline-offset:4px;color:var(--ice)}
+.fish-brand a{font:400 clamp(22px,3.2cqw,42px)/1.2 Nauryz,Zusker,sans-serif}
+.fish-brand span{color:var(--ice)}
+.fish-help a:first-child{font-size:21px;font-weight:700}
+.fish-links a:last-child{color:var(--pearl-pink);font-weight:600}
+@media(max-width:850px){.page .fish-footer{grid-template-columns:1fr auto;gap:22px;padding:55px 5% 28px}.fish-brand{grid-column:1/-1}}
+@media(max-width:520px){.page .fish-footer{grid-template-columns:1fr;padding:48px 20px 22px;gap:20px;font-size:15px}.fish-footer>div{gap:4px}.fish-footer a{display:flex;align-items:center;min-height:36px}.fish-brand a{font-size:clamp(20px,7cqw,31px)}.fish-footer .fish-links{display:flex;flex-wrap:wrap;gap:4px 16px}.fish-footer .fish-links a:last-child{margin-left:auto} @media(max-width:365px){.fish-footer .fish-links{display:grid;grid-template-columns:1fr auto;gap:4px 8px}.fish-footer .fish-links a:nth-child(2){grid-area:2/1/3/3}.fish-footer .fish-links a:last-child{grid-area:1/2}}.fish-footer:before{height:26px;background-size:1600px 100%}}</style>
+<script>
+document.querySelector('.fish-footer').addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');
+ if(a&&location.hash===a.hash){e.preventDefault();renderPage()}
+})
 </script></body></html>
