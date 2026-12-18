@@ -380,7 +380,10 @@ body:has(#dish[open]){overflow:hidden}
 #street{display:block;margin-top:8px}
 .addr{display:block;width:100%;background:var(--pearl-pink);border-radius:20px;margin-top:7px;padding:10px 15px;text-align:left;font-size:15px;text-transform:none}
 #matches{margin-top:14px}
-#notice{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:13px 22px;border-radius:30px;text-align:center;width:max-content;max-width:min(92vw,490px);line-height:1.35;text-wrap:balance;pointer-events:none;z-index:40}
+#notice{position:fixed;bottom:calc(94px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,calc(100% + 180px));background:var(--ink);color:white;padding:16px 14px 16px 22px;border-radius:26px;display:flex;align-items:center;gap:12px;width:min(92vw,510px);font-size:15px;line-height:1.4;z-index:1000;box-shadow:0 6px 25px #162d4033;pointer-events:none;opacity:0;visibility:hidden;transition:transform .46s cubic-bezier(.22,.75,.22,1),opacity .32s,visibility 0s .46s}
+#notice.visible{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s}
+#notice button{display:grid;place-items:center;align-self:flex-start;border-radius:50%;flex:none;width:38px;height:38px;padding:0;background:var(--sky,#bdd8f2);color:var(--ink);font:26px/1 Arial}
+@media(prefers-reduced-motion:reduce){#notice{transition:none}}
 @media(max-width:760px){.page-panel{display:block;padding:24px 18px}.page-food{margin:28px auto 0;display:block;max-width:380px;aspect-ratio:1.5}.facts{font-size:12px}.facts b{font-size:17px}.shipping{padding:14px}.checkout .item{font-size:12px;gap:6px}.checkout .item button{width:28px}.checkout .item img{width:40px;height:40px}.go{font-size:14px}}
 
 .next-order{background:#e5f0fa;border-radius:22px;padding:18px;margin-top:18px}
@@ -412,7 +415,7 @@ html:not(.has-items) #dock{display:none}
 .dock-label{display:inline}
 #dock-price{margin-left:auto}
 .has-items body{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
-.has-items #notice{bottom:calc(124px + env(safe-area-inset-bottom))}
+.has-items #notice{bottom:calc(78px + env(safe-area-inset-bottom))}
 .has-items{scroll-padding-bottom:118px}
 }
 @media(prefers-reduced-motion:reduce){#dock{transition:none}}
@@ -961,30 +964,32 @@ function syncCounts(){
   if(!photo)return;
   const [,grams,volume,sizes]=detailsData[id],choice=sizes[large&&lastSize.get(id)===large?1:0];
   const mass=volume?volume+' мл':(choice?.[2]||grams)+' г';
-  if(choice)photo.querySelector('.badge').textContent=money(choice[1]);
+  if(choice){
+   const badge=photo.querySelector('.badge');
+   badge.classList.add('portion-prices');
+   if(!badge.childElementCount)badge.textContent=String();
+   if(!badge.childElementCount) sizes.forEach((v,j)=>{
+    const row=document.createElement('span');
+    row.textContent=(j?'8':'6')+' шт. · '+money(v[1]);badge.append(row)
+   });
+   sizes.forEach((v,j)=>badge.children[j].classList.toggle('chosen',choice===v))
+  }
   if(!note){note=document.createElement('span');note.className='size-note';photo.append(note)}
   note.textContent=size?size+' · '+mass:mass;
   if(size)q.title='Изменить количество порций по '+size;
  })
 }
-let deliveryHintSeen=false;
 function firstBasketHint(){
- if(deliveryHintSeen)return;
- deliveryHintSeen=true;
- try{
-  const key='bemyfish:delivery-hint:v1';
-  if(localStorage.getItem(key))return;
-  localStorage.setItem(key,'1');
- }catch{}
  if(logged&&place)return;
  const info=[];
  if(!place)info.push('Укажите адрес, чтобы узнать время доставки и минимальную сумму заказа.');
  if(!logged)info.push('Для оформления войдите или зарегистрируйтесь.');
- toast('Добавлено в корзину. '+info.join(' '),9500);
+ toast('Добавлено в корзину. '+info.join(' '),10000);
 }
 function add(i,d){
+ const first=d>0&&!Object.values(cart).some(n=>n>0);
  cart[i]=Math.max(0,(cart[i]||0)+d);
- if(d>0)firstBasketHint();
+ if(first)firstBasketHint();else if(d<0&&!Object.values(cart).some(n=>n>0))dismissNotice();
  const id=i<items.length?i:Number(Object.keys(largePortion).find(k=>largePortion[k]===i));
  const big=largePortion[id];
  lastSize.set(id,cart[i]?i:cart[big]?big:id);
@@ -1198,9 +1203,22 @@ function addressBox(fromCart,signIn=false){
 }
 dlg.addEventListener('close',()=>lookup?.abort());
 let toastTimer;
+function dismissNotice(){
+ clearTimeout(toastTimer);
+ document.querySelector('#notice')?.classList.remove('visible')
+}
 function toast(text,duration=4400){
- let el=document.querySelector('#notice');if(!el){el=document.createElement('div');el.id='notice';el.role='status';document.body.append(el)}
- el.textContent=text;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,duration)
+ let el=document.querySelector('#notice');
+ if(!el){
+  el=document.createElement('div');el.id='notice';
+  el.innerHTML='<span role="status" aria-atomic="true"></span><button type="button" aria-label="Закрыть уведомление">×</button>';
+  el.querySelector('button').onclick=dismissNotice;
+  document.body.append(el)
+ }
+ el.querySelector('span').textContent=text;
+ void el.offsetWidth;
+ el.classList.add('visible');
+ clearTimeout(toastTimer);toastTimer=setTimeout(dismissNotice,duration)
 }
 const pages={about:'О нас',faq:'Вопросы и ответы',profile:'Профиль'};
 const faq=[
@@ -1360,4 +1378,9 @@ document.querySelector('.fish-footer').addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]');
  if(a&&location.hash===a.hash){e.preventDefault();renderPage()}
 })
-</script></body></html>
+</script><style>
+.photo .badge.portion-prices{display:grid;padding:3px;gap:1px;border-radius:18px;font-size:clamp(11px,3.8cqw,14px);line-height:1.2}
+.portion-prices span{padding:4px 9px;border-radius:16px;white-space:nowrap}
+.portion-prices .chosen{background:var(--ink);color:white}
+@media(max-width:760px){.has-items:has(#dock .threshold:not([hidden])) #notice{bottom:calc(128px + env(safe-area-inset-bottom))}#notice{font-size:14px;padding:14px 12px 14px 18px}}
+</style></body></html>
