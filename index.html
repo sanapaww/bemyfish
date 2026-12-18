@@ -937,7 +937,7 @@ const lastSize=new Map();
 function adjustDish(i,delta){add(lastSize.get(i)??i,delta)}
 function syncCounts(){
  document.querySelectorAll('article[data-dish]').forEach(a=>{
-  const id=+a.dataset.dish,large=largePortion[id],normalCount=cart[id]||0,bigCount=cart[large]||0,n=normalCount+bigCount;
+  const id=+a.dataset.dish,large=largePortion[id],normalCount=cart[id]||0,bigCount=cart[large]||0,n=large&&lastSize.get(id)===large?bigCount:normalCount;
   const q=a.querySelector('.quick'),out=q.querySelector('output'),less=q.querySelector('.less'),more=q.querySelector('.add-item');
   const moving=q.classList.contains('filled')!==!!n && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const strip=q.parentElement,label=strip.querySelector('h3');
@@ -965,17 +965,26 @@ function syncCounts(){
   const [,grams,volume,sizes]=detailsData[id],choice=sizes[large&&lastSize.get(id)===large?1:0];
   const mass=volume?volume+' мл':(choice?.[2]||grams)+' г';
   if(choice){
-   const badge=photo.querySelector('.badge');
-   badge.classList.add('portion-prices');
-   if(!badge.childElementCount)badge.textContent=String();
-   if(!badge.childElementCount) sizes.forEach((v,j)=>{
-    const row=document.createElement('span');
-    row.textContent=(j?'8':'6')+' шт. · '+money(v[1]);badge.append(row)
-   });
-   sizes.forEach((v,j)=>badge.children[j].classList.toggle('chosen',choice===v))
+   photo.querySelector('.badge').textContent=money(choice[1]);
+   if(!note){
+    const open=document.createElement('span');
+    open.className='open-portion';open.tabIndex=0;open.setAttribute('role','button');
+    open.setAttribute('aria-label',photo.getAttribute('aria-label'));
+    for(const attr of ['role','aria-label','tabindex'])photo.removeAttribute(attr);
+    note=document.createElement('div');note.className='size-note portion-switch';
+    note.setAttribute('role','group');note.setAttribute('aria-label','Размер порции');
+    note.innerHTML='<button type="button">6 шт.</button><button type="button">8 шт.</button><span></span>';
+    photo.append(open,note);
+    note.querySelectorAll('button').forEach((btn,j)=>btn.onclick=()=>{
+     lastSize.set(id,j?large:id);syncCounts()
+    })
+   }
+   note.querySelectorAll('button').forEach((btn,j)=>btn.setAttribute('aria-pressed',String(choice===sizes[j])));
+   note.lastElementChild.textContent=mass
+  }else{
+   if(!note){note=document.createElement('span');note.className='size-note';photo.append(note)}
+   note.textContent=mass
   }
-  if(!note){note=document.createElement('span');note.className='size-note';photo.append(note)}
-  note.textContent=size?size+' · '+mass:mass;
   if(size)q.title='Изменить количество порций по '+size;
  })
 }
@@ -992,7 +1001,7 @@ function add(i,d){
  if(first)firstBasketHint();else if(d<0&&!Object.values(cart).some(n=>n>0))dismissNotice();
  const id=i<items.length?i:Number(Object.keys(largePortion).find(k=>largePortion[k]===i));
  const big=largePortion[id];
- lastSize.set(id,cart[i]?i:cart[big]?big:id);
+ lastSize.set(id,i);
  syncCounts();
  const total=(cart[id]||0)+(cart[big]||0);
  document.querySelector('#basket-status').textContent=items[id][0]+'. Порций в корзине — '+total;
@@ -1379,8 +1388,11 @@ document.querySelector('.fish-footer').addEventListener('click',e=>{
  if(a&&location.hash===a.hash){e.preventDefault();renderPage()}
 })
 </script><style>
-.photo .badge.portion-prices{display:grid;padding:3px;gap:1px;border-radius:18px;font-size:clamp(11px,3.8cqw,14px);line-height:1.2}
-.portion-prices span{padding:4px 9px;border-radius:16px;white-space:nowrap}
-.portion-prices .chosen{background:var(--ink);color:white}
+.open-portion{position:absolute;inset:0;border-radius:inherit}
+.open-portion:focus-visible{outline:3px solid var(--ink);outline-offset:-4px}
+.photo .portion-switch{display:flex;align-items:center;padding:3px;white-space:nowrap;gap:1px;font-size:clamp(11px,4cqw,14px);line-height:1.15;text-transform:none}
+.photo .portion-switch button{font:inherit;text-transform:none;color:var(--ink);padding:0 .72em;height:32px;border-radius:99px;background:transparent;transition:background .25s,color .25s}
+.photo .portion-switch button[aria-pressed=true]{color:white;background:var(--ink)}
+.portion-switch span{padding:0 .8em 0 .45em}
 @media(max-width:760px){.has-items:has(#dock .threshold:not([hidden])) #notice{bottom:calc(128px + env(safe-area-inset-bottom))}#notice{font-size:14px;padding:14px 12px 14px 18px}}
 </style></body></html>
